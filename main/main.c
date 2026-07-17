@@ -395,7 +395,7 @@ void esp32_now_init(void)
         .scan_time.active.max = 300         // Chờ tối đa 300ms/kênh để đảm bảo Gateway kịp phản hồi
     };
 
-    ESP_LOGI("ESP-NOW", "Đang tiến hành quét ngầm siêu tốc tìm kênh thực tế của Gateway (1-11)...");
+    ESP_LOGI("ESP-NOW", "Đang tiến hành quét tìm kênh thực tế của Gateway (1-13)...");
 
     esp_err_t scan_err = esp_wifi_scan_start(&scan_config, true);
 
@@ -417,7 +417,7 @@ void esp32_now_init(void)
         }
         else
         {
-            ESP_LOGW("ESP-NOW", "Không tìm thấy Gateway trong dải 1-11, tự động rơi về Kênh 1 mặc định.");
+            ESP_LOGW("ESP-NOW", "Không tìm thấy Gateway trong dải 1-13, quay về Kênh 1 mặc định.");
         }
     }
     else
